@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoBottle lid try-on</title>
+<meta name="claude:search" content="An interactive try-on page for the humangear GoBottle water bottle. Pick one of four bottle colors and one of nine lids (Loop, Grip and Pivot styles, three colors each) to see the combination as a product photo, with a note on what each lid style is best for. A grid below shows every lid on every bottle color side by side, like a product configurator or color picker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15181b,#eef1f3);--soft:light-dark(#5d656c,#a4adb5);--line:light-dark(#e3e6e9,#2a2f34);--card:light-dark(#f4f6f7,#1b1f23);--tint:#e8eef0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:700}
+h3{font-size:17px;font-weight:500;margin-bottom:10px}
+header{padding:28px 20px 0;max-width:1240px;margin:auto}
+header p{color:var(--soft);margin:8px 0 0;max-width:62ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;max-width:1240px;margin:20px auto 0;padding:0 20px;align-items:stretch}
+.stage{position:relative;border-radius:24px;background:radial-gradient(120% 80% at 50% 30%,color-mix(in srgb,var(--tint) 22%,#fff),color-mix(in srgb,var(--tint) 6%,#fff));color:#15181b;display:grid;place-items:center;min-height:560px;padding:24px 0 72px;transition:background .4s}
+.stage img{display:block;height:min(74vh,660px);width:auto;max-width:100%;mix-blend-mode:multiply}
+.lidpic{display:block;width:min(150px,100%);height:64px;overflow:hidden;margin-top:-4px}.lidpic img{width:150px;max-width:none;height:auto;margin-top:-26px;margin-left:50%;transform:translateX(-50%);mix-blend-mode:multiply}
+.combo{position:absolute;left:20px;bottom:18px;right:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:Outfit,sans-serif;font-size:20px;font-weight:500}
+.combo span{color:#5d656c;font-size:15px;font-family:Inter,sans-serif;align-self:end}
+.panel{display:flex;flex-direction:column;gap:26px;padding:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #1fa3c4;outline-offset:3px}
+.sw{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px 6px 6px;border-radius:999px;border:2px solid var(--line);background:var(--card)}
+.sw i{width:34px;height:34px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.sw[aria-pressed=true]{border-color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{min-height:96px;border-radius:16px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;padding:8px 4px;gap:2px;font-family:Outfit,sans-serif;font-size:18px;font-weight:500}
+.seg button{background:#fff;color:#15181b}
+.seg button[aria-pressed=true]{border-color:var(--ink)}
+.note{font-size:14px;color:var(--soft);margin:0}
+.use{background:var(--card);border-radius:16px;padding:16px 18px}.use b{font-family:Outfit,sans-serif;font-size:19px;font-weight:500}.use p{margin:6px 0 0}.use p.note{margin-top:10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+.actions button.ghost{background:transparent;color:var(--ink)}
+section.all{max-width:980px;margin:56px auto 0;padding:0 20px 48px}
+section.all>p{color:var(--soft);margin:8px 0 20px}
+.grid{display:grid;grid-template-columns:8.5em repeat(4,minmax(0,1fr));gap:6px 8px;align-items:center}
+.grid .hd{font-weight:600;text-align:center;font-size:14px}
+.grid .lb{font-size:14px;line-height:1.25}
+.grid .lb b{display:block;font-family:Outfit,sans-serif;font-weight:500;font-size:16px}
+.grid .grp{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;margin-top:8px;font-family:Outfit,sans-serif;font-size:20px;font-weight:700}
+.cell{border:2px solid transparent;border-radius:14px;background:#f6f7f8;padding:6px 0;display:grid;place-items:center}
+.cell img{display:block;height:170px;width:auto;mix-blend-mode:multiply}
+.cell[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.stage{min-height:460px;padding-bottom:104px}.stage img{height:380px}}
+@media(max-width:560px){.grid{grid-template-columns:5.5em repeat(4,minmax(0,1fr));gap:4px}.cell img{height:100px}.grid .lb{font-size:12px}.grid .lb b{font-size:14px}.grid .hd{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.stage{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Try on a GoBottle</h1>
+  <p>Pick a bottle color and a lid to see how they look together. Every lid fits every bottle, so mix freely.</p>
+</header>
+
+<div class="hero">
+  <div class="stage" id="stage">
+    <div id="big"></div>
+    <div class="combo"><div id="comboName"></div><span>humangear GoBottle, 1 L / 32 oz</span></div>
+  </div>
+  <div class="panel">
+    <div>
+      <h3>Bottle color</h3>
+      <div class="row" id="colors"></div>
+    </div>
+    <div>
+      <h3>Lid style</h3>
+      <div class="seg" id="styles"></div>
+    </div>
+    <div>
+      <h3>Lid color</h3>
+      <div class="row" id="lidColors"></div>
+    </div>
+    <div class="use"><b id="useTitle"></b><p id="useText"></p><p class="note">Every lid has the same 2-in-1 spout: a small cap to drink from and the full wide mouth for filling, cleaning and wide-mouth accessories.</p></div>
+    <div class="actions">
+      <button id="shuffle">Surprise me</button>
+      <button id="copy" class="ghost">Copy my pick</button>
+    </div>
+    <p class="note">Every combination is built from humangear's own product photos. Color names are humangear's official ones from the pledge manager.</p>
+  </div>
+</div>
+
+<section class="all">
+  <h2>Every lid on every bottle</h2>
+  <p>Tap any bottle to load it into the try-on above.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<script>
+{
+const COLORS=[
+  {id:'charcoal',name:'Gray',body:'#3d4246',op:.82,scale:'#d9dde0'},
+  {id:'forest',name:'Green',body:'#2e4f49',op:.86,scale:'#dce8e4'},
+  {id:'aqua',name:'Blue',body:'#1fa6c9',op:.86,scale:'#e9f8fc'},
+  {id:'orange',name:'Orange',body:'#f28a10',op:.9,scale:'#fff1dd'}
+];
+const DARK='#2b3034',GREY='#9fa3a6',WHITE='#e9ebec';
+const LIDS={
+  loop:{name:'Loop',blurb:'Built for the traditionalist',
+    use:'An updated capCAP with two high-grip caps and a soft rubber carry strap. The QuickTether holds the small cap out of the way while you drink. Pick it if you like a flexible tether loop to clip or carry by.',opts:[
+    {id:'black',name:'Black and Gray',cap:'#1c1e20',acc:WHITE,collar:DARK,ring:'#c9cdd0'},
+    {id:'teal',name:'Teal and Yellow',cap:'#14505c',acc:'#c8db2c',collar:DARK,ring:'#14505c'},
+    {id:'blue',name:'Blue and Gray',cap:'#1f7fc4',acc:WHITE,collar:DARK,ring:'#c9cdd0'}]},
+  grip:{name:'Grip',blurb:'Built for the minimalist',
+    use:'Streamlined, with no tether at all. The small cap has a contoured handle for an easy grip and carry, and the GhostTether holds that cap against the side of the bottle so it can stay off without getting lost. Pick it for a clean, rigid handle.',opts:[
+    {id:'black',name:'Black and Gray',cap:'#1c1e20',collar:DARK},
+    {id:'red',name:'Red and Gray',cap:'#e1372b',collar:GREY},
+    {id:'yellow',name:'Yellow and Gray',cap:'#f3c317',collar:DARK}]},
+  pivot:{name:'Pivot',blurb:'Built for the innovator',
+    use:'Combines Grip\'s minimalism with Loop\'s utility. The wide, contoured handle carries like a tether loop, and the small cap rotates down out of the way onto the low-profile AutoTether. Pick it if you want a rigid handle without giving up the tether.',opts:[
+    {id:'black',name:'Black and Gray',cap:'#1c1e20',ring:'#8d9194',collar:DARK},
+    {id:'purple',name:'Purple and Blue',cap:'#5a2c84',ring:'#1fa3d8',collar:DARK},
+    {id:'orange',name:'Orange and Gray',cap:'#f2571b',ring:'#a4a8ab',collar:DARK}]}
+};
+const STYLE_IDS=Object.keys(LIDS);
+const src=(c,s,o)=>`img/${c}-${s}-${o}.jpg`;
+function photo(c,style,o,eager){
+  return `<img src="${src(c.id,style,o.id)}" alt="${c.name} GoBottle with ${LIDS[style].name} lid in ${o.name.toLowerCase()}" ${eager?'':'loading="lazy"'} width="330" height="580">`;
+}
+
+const $=id=>document.getElementById(id);
+let state={color:'charcoal',style:'grip',lid:'red'};
+const col=()=>COLORS.find(c=>c.id===state.color);
+const lid=()=>LIDS[state.style].opts.find(o=>o.id===state.lid)||LIDS[state.style].opts[0];
+const label=()=>`${col().name} bottle, ${LIDS[state.style].name} lid in ${lid().name.toLowerCase()}`;
+
+function lidIcon(style,o){
+  return `<span class="lidpic"><img src="${src(state.color,style,o.id)}" alt=""></span>`;
+}
+
+function render(){
+  const c=col(),o=lid();
+  state.lid=o.id;
+  $('big').innerHTML=photo(c,state.style,o,true);
+  $('stage').style.setProperty('--tint',c.body);
+  $('comboName').textContent=label();
+  $('useTitle').textContent=`${LIDS[state.style].name}: ${LIDS[state.style].blurb.toLowerCase()}`;
+  $('useText').textContent=LIDS[state.style].use;
+  $('colors').innerHTML=COLORS.map(x=>`<button class="sw" data-c="${x.id}" aria-pressed="${x.id===state.color}"><i style="background:${x.body}"></i>${x.name}</button>`).join('');
+  $('styles').innerHTML=STYLE_IDS.map(s=>`<button data-s="${s}" aria-pressed="${s===state.style}" title="${LIDS[s].blurb}">${lidIcon(s,LIDS[s].opts.find(x=>x.id===(s===state.style?o.id:''))||LIDS[s].opts[0])}${LIDS[s].name}</button>`).join('');
+  $('lidColors').innerHTML=LIDS[state.style].opts.map(x=>`<button class="sw" data-l="${x.id}" aria-pressed="${x.id===o.id}"><i style="background:${x.acc?`linear-gradient(135deg,${x.cap} 55%,${x.acc} 55%)`:x.ring?`linear-gradient(135deg,${x.cap} 55%,${x.ring} 55%)`:`linear-gradient(135deg,${x.cap} 55%,${x.collar} 55%)`}"></i>${x.name}</button>`).join('');
+  document.querySelectorAll('.cell').forEach(el=>el.setAttribute('aria-pressed',el.dataset.k===`${state.color}|${state.style}|${o.id}`));
+  window.claude?.hot?.snapshot?.(()=>state);
+  try{localStorage.setItem('gobottle-pick',JSON.stringify(state))}catch(e){}
+}
+
+function buildGrid(){
+  let h='<div></div>'+COLORS.map(c=>`<div class="hd">${c.name}</div>`).join('');
+  for(const s of STYLE_IDS){
+    h+=`<div class="grp">${LIDS[s].name} <span class="note" style="font-family:Inter;font-weight:400">${LIDS[s].blurb}</span></div>`;
+    for(const o of LIDS[s].opts){
+      h+=`<div class="lb"><b>${o.name}</b></div>`;
+      h+=COLORS.map(c=>`<button class="cell" data-k="${c.id}|${s}|${o.id}" aria-pressed="false">${photo(c,s,o,false)}</button>`).join('');
+    }
+  }
+  $('grid').innerHTML=h;
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c)state.color=b.dataset.c;
+  else if(b.dataset.s){if(b.dataset.s!==state.style){state.style=b.dataset.s;state.lid=LIDS[b.dataset.s].opts[0].id}}
+  else if(b.dataset.l)state.lid=b.dataset.l;
+  else if(b.dataset.k){[state.color,state.style,state.lid]=b.dataset.k.split('|');render();$('stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});return}
+  else if(b.id==='shuffle'){const r=a=>a[Math.floor(Math.random()*a.length)];state.color=r(COLORS).id;state.style=r(STYLE_IDS);state.lid=r(LIDS[state.style].opts).id}
+  else if(b.id==='copy'){navigator.clipboard?.writeText(label()).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy my pick',1500)},()=>{b.textContent='Copy not allowed here'});return}
+  else return;
+  render();
+});
+
+function start(d){
+  let s=d&&d.color?d:null;
+  if(!s){try{s=JSON.parse(localStorage.getItem('gobottle-pick')||'null')}catch(e){}}
+  if(s&&COLORS.some(c=>c.id===s.color)&&LIDS[s.style])state={color:s.color,style:s.style,lid:s.lid};
+  buildGrid();render();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

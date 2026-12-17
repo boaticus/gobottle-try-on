@@ -1,0 +1,19 @@
+# GoBottle lid try-on
+
+A single-page "try-on" for the humangear GoBottle: pick one of the four bottle colors (Gray, Green, Blue, Orange) and one of the nine lids (Loop, Grip and Pivot, three colors each) to see that combination as a photo. A grid below shows all 36 combinations, and a short note explains what each lid style is built for.
+
+## Run it
+
+Open `index.html` in a browser. It has no build step or dependencies.
+
+## How the photos are made
+
+Each image in `img/` is a composite of humangear's product photos in `source/`. The bottle body comes from `bottle-colors.jpg` and the lid with its collar from `lids.jpg`. Both are cut where the collar meets the bottle, and the lid is scaled to the body's width.
+
+To rebuild them (needs Python with Pillow and NumPy), run from the repo root:
+
+```
+python3 tools/build_composites.py
+```
+
+Images are named `<bottle>-<lid style>-<lid color>.jpg`. In file names the bottle colors are `charcoal` (Gray), `forest` (Green), `aqua` (Blue) and `orange`.
