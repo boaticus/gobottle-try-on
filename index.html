@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GoBottle lid try-on</title>
-<meta name="claude:search" content="An interactive try-on page for the humangear GoBottle water bottle. Pick one of four bottle colors and one of nine lids (Loop, Grip and Pivot styles, three colors each) to see the combination as a product photo, with a note on what each lid style is best for. A grid below shows every lid on every bottle color side by side, like a product configurator or color picker.">
+<meta name="claude:search" content="An interactive try-on page for the humangear GoBottle water bottle. Pick one of four bottle colors and one of nine lids (Loop, Grip and Pivot styles, three colors each) to see the combination as a product photo, with a note on what each lid style is best for and a link to the GoBottle Kickstarter campaign. A grid below shows every lid on every bottle color side by side, like a product configurator or color picker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -18,6 +18,7 @@ h2{font-size:clamp(24px,3.4vw,32px);font-weight:700}
 h3{font-size:17px;font-weight:500;margin-bottom:10px}
 header{padding:28px 20px 0;max-width:1240px;margin:auto}
 header p{color:var(--soft);margin:8px 0 0;max-width:62ch}
+.ks a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration-thickness:2px;text-underline-offset:3px}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;max-width:1240px;margin:20px auto 0;padding:0 20px;align-items:stretch}
 .stage{position:relative;border-radius:24px;background:radial-gradient(120% 80% at 50% 30%,color-mix(in srgb,var(--tint) 22%,#fff),color-mix(in srgb,var(--tint) 6%,#fff));color:#15181b;display:grid;place-items:center;min-height:560px;padding:24px 0 72px;transition:background .4s}
 .stage img{display:block;height:min(74vh,660px);width:auto;max-width:100%;mix-blend-mode:multiply}
@@ -59,6 +60,7 @@ section.all>p{color:var(--soft);margin:8px 0 20px}
 <header>
   <h1>Try on a GoBottle</h1>
   <p>Pick a bottle color and a lid to see how they look together. Every lid fits every bottle, so mix freely.</p>
+  <p class="ks"><a href="https://www.kickstarter.com/projects/gobottle/gobottle-by-humangear/description">See GoBottle by humangear on Kickstarter</a></p>
 </header>
 
 <div class="hero">
