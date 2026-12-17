@@ -4,6 +4,10 @@ GoBottle is made by humangear. See the campaign on Kickstarter: [GoBottle by hum
 
 A single-page "try-on" for the humangear GoBottle: pick one of the four bottle colors (Gray, Green, Blue, Orange) and one of the nine lids (Loop, Grip and Pivot, three colors each) to see that combination as a photo. A grid below shows all 36 combinations, and a short note explains what each lid style is built for.
 
+## About
+
+I built this page with Claude, Anthropic's AI assistant, while backing the GoBottle Kickstarter. With 4 bottle colors and 9 lid options, I couldn't picture which combination I wanted, so I made a way to try them all on side by side. I hope it helps other backers decide too. — Ken Wallace
+
 ## Run it
 
 Open `index.html` in a browser. It has no build step or dependencies.
