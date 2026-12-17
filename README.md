@@ -19,3 +19,7 @@ python3 tools/build_composites.py
 ```
 
 Images are named `<bottle>-<lid style>-<lid color>.jpg`. In file names the bottle colors are `charcoal` (Gray), `forest` (Green), `aqua` (Blue) and `orange`.
+
+## Photo credit
+
+The product photos in `source/` and the composites built from them in `img/` are humangear's own images of GoBottle, and humangear, inc. holds all rights to them. They're used here only to show the bottle and lid combinations. GoBottle, Loop, Grip, Pivot and humangear are humangear's names. This is an unofficial fan project and isn't affiliated with or endorsed by humangear.
