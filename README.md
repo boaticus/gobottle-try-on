@@ -1,5 +1,7 @@
 # GoBottle lid try-on
 
+GoBottle is made by humangear. See the campaign on Kickstarter: [GoBottle by humangear](https://www.kickstarter.com/projects/gobottle/gobottle-by-humangear/description).
+
 A single-page "try-on" for the humangear GoBottle: pick one of the four bottle colors (Gray, Green, Blue, Orange) and one of the nine lids (Loop, Grip and Pivot, three colors each) to see that combination as a photo. A grid below shows all 36 combinations, and a short note explains what each lid style is built for.
 
 ## Run it
