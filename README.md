@@ -1,4 +1,4 @@
-# GoBottle lid try-on
+# GoBottle Lid Try-on
 
 GoBottle is made by humangear. See the campaign on Kickstarter: [GoBottle by humangear](https://www.kickstarter.com/projects/gobottle/gobottle-by-humangear/description).
 
