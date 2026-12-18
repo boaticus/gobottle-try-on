@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://gobottle-try-on.vercel.app/sitemap.xml
