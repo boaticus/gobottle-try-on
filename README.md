@@ -30,4 +30,4 @@ The product photos in `source/` and the composites built from them in `img/` are
 
 ## Icons
 
-The favicon is a stylized Loop lid. `favicon.svg` is the source; `favicon.ico` (16, 32, 48 px), `apple-touch-icon.png` (180 px, square corners since iOS rounds them) and `icon-192.png` / `icon-512.png` (for `site.webmanifest`) are rendered from it.
+The favicon is a stylized Loop lid. `favicon.svg` is the source; `favicon.ico` (16, 32, 48 px), `favicon-16x16.png` and `favicon-32x32.png`, `apple-touch-icon.png` (180 px, square corners since iOS rounds them) and `icon-192.png` / `icon-512.png` (for `site.webmanifest`) are rendered from it.
