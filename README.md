@@ -27,3 +27,7 @@ Images are named `<bottle>-<lid style>-<lid color>.jpg`. In file names the bottl
 ## Photo credit
 
 The product photos in `source/` and the composites built from them in `img/` are humangear's own images of GoBottle, and humangear, inc. holds all rights to them. They're used here only to show the bottle and lid combinations. GoBottle, Loop, Grip, Pivot and humangear are humangear's names. This is an unofficial fan project and isn't affiliated with or endorsed by humangear.
+
+## Icons
+
+The favicon is a stylized Loop lid. `favicon.svg` is the source; `favicon.ico` (16, 32, 48 px), `apple-touch-icon.png` (180 px, square corners since iOS rounds them) and `icon-192.png` / `icon-512.png` (for `site.webmanifest`) are rendered from it.
