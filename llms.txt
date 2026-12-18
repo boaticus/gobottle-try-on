@@ -1,0 +1,20 @@
+# GoBottle Lid Try-on
+
+> An unofficial, interactive try-on page for the humangear GoBottle water bottle. Pick one of four bottle colors (Gray, Green, Blue, Orange) and one of nine lids (Loop, Grip and Pivot styles, three colors each) to see that combination as a product photo. A grid shows all 36 combinations side by side. Every lid fits every bottle.
+
+This is a fan project by Ken Wallace, built with Claude. It is not affiliated with or endorsed by humangear. Product photos and the names GoBottle, Loop, Grip, Pivot and humangear belong to humangear, inc.
+
+## Lid styles
+
+- Loop: built for the traditionalist. An updated capCAP with two high-grip caps and a soft rubber carry strap; the QuickTether holds the small cap out of the way while you drink.
+- Grip: built for the minimalist. No tether; the small cap has a contoured handle, and the GhostTether holds that cap against the side of the bottle.
+- Pivot: built for the innovator. A wide, contoured handle that carries like a tether loop, with a small cap that rotates down onto the low-profile AutoTether.
+
+## Pages
+
+- [Try-on page](https://gobottle-try-on.vercel.app/): pick a bottle color and lid, and see all 36 combinations
+- [GoBottle by humangear on Kickstarter](https://www.kickstarter.com/projects/gobottle/gobottle-by-humangear/description): the official campaign
+
+## Optional
+
+- [Source on GitHub](https://github.com/boaticus/gobottle-try-on): how the composite photos are made
